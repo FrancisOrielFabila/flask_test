@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block content %}
+    <head>
+        <title>
+            Create Item
+        </title>
+    </head>
+    <h1>
+        Create a New Item
+    </h1>
+    <ul>
+    {% for item in items %}
+        <li>
+            {{ item.name }}
+            <a href="{{ url_for('update', item_id=item.id) }}">Edit</a>
+            <form action="{{ url_for('delete', item_id=item.id) }}"
+            method="POST">
+                <button type="submit">
+                    Delete
+                </button>
+            </form>
+        </li>
+
+    {% endfor %}
+    </ul>
+    <a href="{{ url_for('create') }}">
+        Create a New Item
+    </a>
+
+{% endblock %}
